@@ -29,6 +29,7 @@ def get_current_weather(api_key, city, units="metric", lang=None):
     sunset = sys_block.get("sunset")
     out = {
         "temp": data["main"]["temp"],
+        "feels_like": data["main"].get("feels_like"),
         "description": w0["description"],
         "icon": w0["icon"],
         "condition_id": w0["id"],

@@ -11,6 +11,7 @@ from . import character_assets
 from .badges import BADGE_AA_SCALE
 from . import future_accessories_column
 from . import fonts
+from . import i18n
 from . import layout_config
 from . import ticker
 from . import transit as transit_module
@@ -736,6 +737,22 @@ def _draw_weather_description(
     return y - desc_trim
 
 
+# Écart minimal (degrés affichés) pour montrer le ressenti à côté de la description.
+FEELS_LIKE_MIN_GAP = 2
+
+
+def describe_with_feels_like(config, current_weather, desc):
+    """Ajoute « · ressenti 9° » à la description si le ressenti s'écarte assez."""
+    feels = current_weather.get("feels_like")
+    if not isinstance(feels, (int, float)):
+        return desc
+    shown = round(feels)
+    if abs(shown - round(current_weather["temp"])) < FEELS_LIKE_MIN_GAP:
+        return desc
+    suffix = i18n.t(config, "weather_feels_like", temp=f"{shown:.0f}°")
+    return f"{desc} · {suffix}" if desc else suffix
+
+
 def _weather_block_layout(
     config,
     current_weather,
@@ -750,7 +767,7 @@ def _weather_block_layout(
     deg = "°C" if config.get("units", "metric") == "metric" else "°F"
     temp_line = f"{current_weather['temp']:.0f}{deg}"
     desc_raw = current_weather.get("description") or ""
-    desc = desc_raw.strip()
+    desc = describe_with_feels_like(config, current_weather, desc_raw.strip())
     if desc:
         desc = desc[0].upper() + desc[1:] if len(desc) > 1 else desc.upper()
 

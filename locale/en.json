@@ -8,6 +8,7 @@
   "weather_future_segment_hat": "hotter or sunnier in {hours}h",
   "weather_future_segment_sunglasses": "clearer skies in {hours}h",
   "weather_future_segment_fallback": "{accessory} in {hours}h",
+  "weather_feels_like": "feels like {temp}",
   "weather_loading": "Loading weather…",
   "error_weather_title": "Could not fetch weather.",
   "error_api_key_hint": "Check api_key: use an OpenWeatherMap API key (openweathermap.org), not another service.",

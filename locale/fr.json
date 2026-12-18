@@ -8,6 +8,7 @@
   "weather_future_segment_hat": "chaleur ou soleil dans {hours}H",
   "weather_future_segment_sunglasses": "éclaircies dans {hours}H",
   "weather_future_segment_fallback": "{accessory} dans {hours}H",
+  "weather_feels_like": "ressenti {temp}",
   "weather_loading": "Chargement météo…",
   "error_weather_title": "Impossible de récupérer la météo.",
   "error_api_key_hint": "Vérifiez api_key : clé OpenWeatherMap (openweathermap.org), pas une autre API.",

@@ -278,3 +278,41 @@ def test_render_accessories_column_includes_current_chips(tmp_path, monkeypatch)
         transit_data=None,
         transit_phase_t=0.0,
     )
+
+
+def test_feels_like_suffix_added_when_gap_is_large():
+    cfg = _minimal_config()
+    weather = {"temp": 12.2, "feels_like": 8.6}
+    assert display.describe_with_feels_like(cfg, weather, "nuageux") == (
+        "nuageux · ressenti 9°"
+    )
+
+
+def test_feels_like_suffix_skipped_when_close_or_missing():
+    cfg = _minimal_config()
+    assert display.describe_with_feels_like(
+        cfg, {"temp": 12.2, "feels_like": 11.0}, "nuageux"
+    ) == "nuageux"
+    assert display.describe_with_feels_like(cfg, {"temp": 12.2}, "nuageux") == "nuageux"
+
+
+def test_feels_like_suffix_alone_and_in_english():
+    cfg = {**_minimal_config(), "language": "en"}
+    weather = {"temp": 30.0, "feels_like": 34.4}
+    assert display.describe_with_feels_like(cfg, weather, "") == "feels like 34°"
+
+
+def test_weather_block_description_includes_feels_like():
+    cfg = _minimal_config()
+    layout = display.layout_config.effective_layout(cfg)
+    weather = {
+        "temp": 3.0,
+        "feels_like": -1.0,
+        "description": "ciel dégagé",
+        "condition_id": 800,
+        "icon": "01d",
+    }
+    prep = display._weather_block_layout(
+        cfg, weather, 800, 480, False, False, pygame.Rect(100, 60, 200, 360), layout
+    )
+    assert " ".join(prep["desc_lines"]) == "Ciel dégagé · ressenti -1°"
